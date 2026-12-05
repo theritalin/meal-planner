@@ -28,6 +28,14 @@ service cloud.firestore {
     // Kullanıcı belgeleri: profiller (arama/profil sayfası için) giriş yapmış
     // herkes tarafından okunabilir. Sahibi her şeyi yazabilir; diğer
     // kullanıcılar yalnızca takipçi listesini (followers) değiştirebilir.
+    // Başka bir kullanıcının listesinde yalnızca kendi kimliğini ekleyip
+    // çıkarabilirsin (takip et / takibi bırak / hesap silinirken temizlik).
+    function onlyOwnUidChanged(field) {
+      let before = resource.data.get(field, []);
+      let after = request.resource.data.get(field, []);
+      return after.removeAll([request.auth.uid]) == before.removeAll([request.auth.uid]);
+    }
+
     match /users/{userId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.auth.uid == userId
@@ -35,7 +43,13 @@ service cloud.firestore {
       allow update: if signedIn() && (
         (request.auth.uid == userId
           && request.resource.data.get('isAdmin', false) == resource.data.get('isAdmin', false))
-        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followers'])
+        // Takip et / takibi bırak: karşı tarafın takipçi listesinde yalnızca kendi kimliğin.
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followers'])
+          && onlyOwnUidChanged('followers'))
+        // Hesap silme: seni takip edenlerin "takip edilenler" listesinden kendini çıkarma.
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['following'])
+          && onlyOwnUidChanged('following')
+          && !(request.auth.uid in request.resource.data.get('following', [])))
       );
       allow delete: if signedIn() && request.auth.uid == userId;
     }

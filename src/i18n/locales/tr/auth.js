@@ -117,10 +117,7 @@ const auth = {
       privacy: "Gizlilik Politikası",
       language: "Dil / Language",
       deleteTitle: "Hesabımı sil",
-      deleteBefore:
-        "Hesabınızın ve tüm verilerinizin (tarifler, planlar, kaydedilenler) kalıcı olarak silinmesi için",
-      deleteAfter:
-        "adresine hesabınıza bağlı e-posta adresinden yazın. Talebiniz en geç 30 gün içinde işleme alınır.",
+      deleteSubtitle: "Hesabınızı ve tüm verilerinizi kalıcı olarak silin",
       mailSubject: "Hesap silme talebi",
       mailBody:
         "Merhaba,\n\nTarif Kitabım hesabımın ve tüm verilerimin silinmesini talep ediyorum.\n\nHesap e-postası: {email}\n",
@@ -135,6 +132,48 @@ const auth = {
       notes: "Notlar",
       save: "Kaydet",
       saved: "Kaydedildi",
+    },
+  },
+  deleteAccount: {
+    title: "Hesabımı kalıcı olarak sil",
+    intro:
+      "Bu işlem hesabınızı ve hesabınıza bağlı her şeyi hemen ve kalıcı olarak siler:",
+    items: [
+      "Profil bilgileriniz (ad, fotoğraf, hakkında yazısı)",
+      "Yazdığınız tüm tarifler ve eklediğiniz yemekler",
+      "Kaydettiğiniz tarifler ve haftalık yemek planınız",
+      "Takipçi ve takip bağlantılarınız",
+      "Google ile giriş hesabınızın uygulamayla bağlantısı",
+    ],
+    irreversible: "Bu işlem geri alınamaz. Silinen veriler kurtarılamaz.",
+    savedCopiesNote:
+      "Not: Başka kullanıcıların daha önce kendi tarif kitaplarına kaydettiği tarif kopyaları onların kitabında kalır.",
+    confirmWord: "SİL",
+    confirmLabel: "Onaylamak için {word} yazın",
+    reauthHint:
+      "Güvenliğiniz için silmeden önce Google hesabınızı yeniden seçmeniz istenecek. Bu uygulamaya giriş yaptığınız Google hesabını seçin.",
+    confirmButton: "Hesabımı sil",
+    deleting: "Siliniyor…",
+    steps: {
+      reauth: "Kimliğiniz doğrulanıyor",
+      links: "Takip bağlantıları temizleniyor",
+      data: "Verileriniz siliniyor",
+      account: "Hesabınız kapatılıyor",
+    },
+    success:
+      "Hesabınız ve tüm verileriniz silindi. Bizi kullandığınız için teşekkür ederiz.",
+    mailFallback: "Sorun devam ederse bize yazın:",
+    errors: {
+      cancelled: "Google doğrulaması iptal edildi; hesabınız silinmedi.",
+      mismatch:
+        "Farklı bir Google hesabı seçtiniz. Lütfen bu uygulamaya giriş yaptığınız hesabı seçin.",
+      popupBlocked:
+        "Tarayıcınız doğrulama penceresini engelledi. Açılır pencerelere izin verip tekrar deneyin.",
+      network:
+        "İnternet bağlantısı kurulamadı; hesabınız silinmedi. Bağlantınızı kontrol edip tekrar deneyin.",
+      recentLogin:
+        "Güvenlik nedeniyle yeniden giriş yapmanız gerekiyor. Çıkış yapıp tekrar giriş yaptıktan sonra deneyin.",
+      generic: "Hesap silinirken bir hata oluştu.",
     },
   },
 };

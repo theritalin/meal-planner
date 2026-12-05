@@ -1,8 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import {
   Box,
-  Link,
   List,
   ListItem,
   ListItemButton,
@@ -18,18 +17,14 @@ import {
   Translate as TranslateIcon,
 } from "@mui/icons-material";
 import SignOutButton from "../SignOut";
-import { CONTACT_EMAIL } from "./utils";
 import { useI18n } from "../../../i18n";
 import LanguageSwitcher from "../../common/LanguageSwitcher";
+import DeleteAccountDialog from "./DeleteAccountDialog";
 
 /** Kendi profilinde gösterilen hesap ayarları bölümü. */
 const AccountSection = ({ email }) => {
   const { t } = useI18n();
-  const subject = encodeURIComponent(t("auth.profile.account.mailSubject"));
-  const deleteBody = encodeURIComponent(
-    t("auth.profile.account.mailBody", { email: email || "" }),
-  );
-  const mailto = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${deleteBody}`;
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   return (
     <Paper
@@ -56,34 +51,28 @@ const AccountSection = ({ email }) => {
           <ListItemText primary={t("auth.profile.account.language")} />
           <LanguageSwitcher />
         </ListItem>
-        <ListItem
-          sx={{
-            alignItems: "flex-start",
-            borderTop: 1,
-            borderColor: "divider",
-          }}
-        >
-          <ListItemIcon sx={{ mt: 0.5 }}>
-            <DeleteForeverIcon color="error" />
-          </ListItemIcon>
-          <ListItemText
-            primary={t("auth.profile.account.deleteTitle")}
-            secondaryTypographyProps={{ component: "div" }}
-            secondary={
-              <>
-                {t("auth.profile.account.deleteBefore")}{" "}
-                <Link href={mailto} underline="hover">
-                  {CONTACT_EMAIL}
-                </Link>{" "}
-                {t("auth.profile.account.deleteAfter")}
-              </>
-            }
-          />
+        <ListItem disablePadding sx={{ borderTop: 1, borderColor: "divider" }}>
+          <ListItemButton onClick={() => setDeleteOpen(true)}>
+            <ListItemIcon>
+              <DeleteForeverIcon color="error" />
+            </ListItemIcon>
+            <ListItemText
+              primary={t("auth.profile.account.deleteTitle")}
+              primaryTypographyProps={{ color: "error.main", fontWeight: 600 }}
+              secondary={t("auth.profile.account.deleteSubtitle")}
+            />
+            <ChevronRightIcon color="action" />
+          </ListItemButton>
         </ListItem>
       </List>
       <Box sx={{ px: 2.5, py: 2, borderTop: 1, borderColor: "divider" }}>
         <SignOutButton fullWidth />
       </Box>
+      <DeleteAccountDialog
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        email={email}
+      />
     </Paper>
   );
 };

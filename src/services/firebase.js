@@ -6,6 +6,9 @@ import {
   getDoc,
   setDoc,
   doc,
+  updateDoc,
+  deleteDoc,
+  arrayRemove,
 } from "firebase/firestore";
 import {
   getAuth,
@@ -14,6 +17,9 @@ import {
   signOut,
   GoogleAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
+  deleteUser,
 } from "firebase/auth";
 import { isNativeApp } from "./platform";
 
@@ -188,6 +194,101 @@ export const signOutUser = async () => {
     }
   }
   await signOut(auth);
+};
+
+/**
+ * Oturum açmış kullanıcının kimliğini Google ile yeniden doğrular.
+ * Hesap silme gibi hassas işlemler için Firebase yakın zamanda giriş ister.
+ */
+const reauthenticateWithGoogle = async (user) => {
+  if (isNativeApp()) {
+    const { FirebaseAuthentication } = await import(
+      "@capacitor-firebase/authentication"
+    );
+    const result = await FirebaseAuthentication.signInWithGoogle();
+    const idToken = result?.credential?.idToken;
+    if (!idToken) {
+      const err = new Error("Google kimlik bilgisi alınamadı");
+      err.code = "auth/popup-closed-by-user";
+      throw err;
+    }
+    await reauthenticateWithCredential(user, GoogleAuthProvider.credential(idToken));
+    return;
+  }
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account", login_hint: user.email || "" });
+  await reauthenticateWithPopup(user, provider);
+};
+
+/**
+ * Hesabı ve tüm verileri kalıcı olarak siler:
+ *  1. Google ile yeniden kimlik doğrulama (yanlış hesap seçilirse Firebase reddeder)
+ *  2. Takip bağlantılarını temizleme (diğer kullanıcıların listelerinden kendini çıkarma)
+ *  3. users/{uid} belgesini silme (profil, tarifler, kaydedilenler, yemekler, plan)
+ *  4. Firebase Authentication hesabını silme ve yerel oturumu kapatma
+ *
+ * @param {(step: "reauth"|"links"|"data"|"account"|"done") => void} [onStep]
+ * @returns {Promise<{ unlinkFailures: number }>}
+ */
+export const deleteMyAccount = async (onStep = () => {}) => {
+  const user = auth.currentUser;
+  if (!user) {
+    const err = new Error("Oturum açılmamış");
+    err.code = "auth/no-current-user";
+    throw err;
+  }
+  const uid = user.uid;
+
+  onStep("reauth");
+  await reauthenticateWithGoogle(user);
+
+  onStep("links");
+  const userRef = doc(db, "users", uid);
+  const snap = await getDoc(userRef);
+  const data = snap.exists() ? snap.data() : {};
+  const others = (list) =>
+    Array.isArray(list) ? [...new Set(list)].filter((id) => id && id !== uid) : [];
+  const jobs = [
+    // Takip ettiklerimin takipçi listesinden çık
+    ...others(data.following).map((id) =>
+      updateDoc(doc(db, "users", id), { followers: arrayRemove(uid) })
+    ),
+    // Beni takip edenlerin "takip edilenler" listesinden çık
+    ...others(data.followers).map((id) =>
+      updateDoc(doc(db, "users", id), { following: arrayRemove(uid) })
+    ),
+  ];
+  const results = await Promise.allSettled(jobs);
+  const unlinkFailures = results.filter((r) => r.status === "rejected").length;
+  if (unlinkFailures) {
+    console.error("Bazı takip bağlantıları temizlenemedi:", unlinkFailures);
+  }
+
+  onStep("data");
+  await deleteDoc(userRef);
+
+  onStep("account");
+  await deleteUser(user);
+  userCheckCache.delete(uid);
+
+  if (isNativeApp()) {
+    try {
+      const { FirebaseAuthentication } = await import(
+        "@capacitor-firebase/authentication"
+      );
+      await FirebaseAuthentication.signOut();
+    } catch (err) {
+      console.error("Yerel oturum kapatılamadı:", err);
+    }
+  }
+  try {
+    ["mp_signed_in", "mp_ads_consent"].forEach((k) => window.localStorage.removeItem(k));
+  } catch (e) {
+    /* yoksay */
+  }
+
+  onStep("done");
+  return { unlinkFailures };
 };
 
 // Mevcut kullanıcıyı getir

@@ -4,7 +4,7 @@ import { adsEnabled, openConsentPreferences } from '../../services/ads';
 import { useI18n } from '../../i18n';
 
 // Son güncelleme tarihi (dile göre biçimlendirilir).
-const LAST_UPDATED = new Date(2026, 10, 4);
+const LAST_UPDATED = new Date(2026, 11, 5);
 const CONTACT_EMAIL = (process.env.REACT_APP_CONTACT_EMAIL || '').trim() || 'bsckbilgi@gmail.com';
 
 const Section = ({ id, title, children }) => (
@@ -172,11 +172,15 @@ const PolicyTR = () => (
 
     <Section id="pp-delete" title="7. Hesap ve veri silme">
       <P>
-        Hesabınızın ve ilişkili tüm verilerinizin (tarifler, yemek planları, profil bilgileri)
-        silinmesini istemek için kayıtlı Google e-posta adresinizden <Mail /> adresine{' '}
-        <strong>“Hesap silme talebi”</strong> konulu bir e-posta gönderin. Talebiniz kimliğiniz
-        doğrulandıktan sonra en geç 30 gün içinde işleme alınır. Uygulama içinde kendi
-        oluşturduğunuz tarifleri ve planları istediğiniz zaman tek tek silebilirsiniz.
+        Hesabınızı ve ilişkili tüm verilerinizi (profil bilgileri, tarifler, kaydedilen tarifler,
+        yemek planları, takip bağlantıları) uygulama içinden kendiniz silebilirsiniz:{' '}
+        <strong>Profil → Hesap → Hesabımı sil</strong>. Güvenliğiniz için Google hesabınızla
+        yeniden doğrulama istenir; onayladığınızda verileriniz hemen ve kalıcı olarak silinir.
+        Başka kullanıcıların daha önce kendi kitaplarına kaydettiği tarif kopyaları onların
+        kitabında kalır. Uygulamaya erişemiyorsanız, kayıtlı Google e-posta adresinizden <Mail />{' '}
+        adresine <strong>“Hesap silme talebi”</strong> konulu bir e-posta gönderin; talebiniz
+        kimliğiniz doğrulandıktan sonra en geç 30 gün içinde işleme alınır. Kendi oluşturduğunuz
+        tarifleri ve planları istediğiniz zaman tek tek de silebilirsiniz.
       </P>
     </Section>
 
@@ -322,12 +326,16 @@ const PolicyEN = () => (
 
     <Section id="pp-delete" title="7. Account and data deletion">
       <P>
-        To request deletion of your account and all associated data (recipes, meal plans, profile
-        information), send an email with the subject <strong>“Account deletion request”</strong> (or
-        “Hesap silme talebi”) to <Mail /> from the Google email address registered to your account.
-        Your request will be processed within 30 days at the latest, once your identity has been
-        verified. You can also delete the recipes and plans you created in the App one by one at any
-        time.
+        You can delete your account and all associated data (profile, recipes, saved recipes,
+        meal plans, follow connections) yourself in the App:{' '}
+        <strong>Profile → Account → Delete my account</strong>. For your security you'll be asked to
+        confirm with your Google account; once confirmed, your data is deleted immediately and
+        permanently. Copies of your recipes that other users already saved to their own books stay
+        in their books. If you can't access the App, email <Mail /> from the Google email address
+        registered to your account with the subject <strong>“Account deletion request”</strong> (or
+        “Hesap silme talebi”); your request will be processed within 30 days at the latest, once
+        your identity has been verified. You can also delete the recipes and plans you created one
+        by one at any time.
       </P>
     </Section>
 

@@ -13,6 +13,7 @@ import theme from "./theme";
 import { MealProvider, useMeals } from "./context/MealContext";
 import { RecipeProvider } from "./context/recipes/RecipeContext";
 import AppShell from "./components/layout/AppShell";
+import AccountDeletedNotice from "./components/auth/profile/AccountDeletedNotice";
 import { LanguageProvider } from "./i18n";
 
 // Sayfalar ihtiyaç anında yüklenir (PDF kütüphanesi gibi ağır modüller
@@ -30,9 +31,7 @@ const PrivacyPolicy = lazy(() => import("./components/legal/PrivacyPolicy"));
 const Login = lazy(() => import("./components/auth/Login"));
 // Herkese açık içerik sayfaları (oturum gerektirmez).
 const PublicHome = lazy(() => import("./components/public/PublicHome"));
-const RecipeListPage = lazy(
-  () => import("./components/public/RecipeListPage"),
-);
+const RecipeListPage = lazy(() => import("./components/public/RecipeListPage"));
 const PublicRecipePage = lazy(
   () => import("./components/public/PublicRecipePage"),
 );
@@ -78,6 +77,7 @@ const protect = (element) => <ProtectedRoute>{element}</ProtectedRoute>;
 
 const AppContent = () => (
   <AppShell>
+    <AccountDeletedNotice />
     <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<HomeRoute />} />

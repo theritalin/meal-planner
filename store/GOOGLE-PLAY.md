@@ -170,7 +170,8 @@ Uygulamanın tüm özellikleri Google hesabıyla giriş gerektirir. Giriş ekran
 | Hesap oluşturma yöntemi | **OAuth ile giriş** (Google) |
 | Kullanıcılar verilerinin silinmesini isteyebilir mi? | **Evet** |
 | Hesap silme bağlantısı | `https://haftalikyemek.space/privacy#pp-delete` |
-| Hesabı silmeden veri silme | Evet — e-posta ile (aynı bağlantı) |
+| Hesabı silmeden veri silme | Evet — tarif ve planlar uygulama içinde tek tek silinebilir |
+| Uygulama içi hesap silme | Evet — Profil → Hesap → Hesabımı sil (anında, kalıcı) |
 
 **Veri türleri**
 | Kategori → Tür | Toplanıyor | Paylaşılıyor | Geçici mi | Zorunlu mu | Amaçlar |

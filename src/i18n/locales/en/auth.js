@@ -116,10 +116,7 @@ const auth = {
       privacy: "Privacy Policy",
       language: "Language / Dil",
       deleteTitle: "Delete my account",
-      deleteBefore:
-        "To permanently delete your account and all your data (recipes, plans, saved recipes), email",
-      deleteAfter:
-        "from the email address linked to your account. Your request will be processed within 30 days.",
+      deleteSubtitle: "Permanently delete your account and all your data",
       mailSubject: "Account deletion request",
       mailBody:
         "Hello,\n\nI request the deletion of my Recipe Book account and all of my data.\n\nAccount email: {email}\n",
@@ -134,6 +131,49 @@ const auth = {
       notes: "Notes",
       save: "Save",
       saved: "Saved",
+    },
+  },
+  deleteAccount: {
+    title: "Permanently delete my account",
+    intro:
+      "This immediately and permanently deletes your account and everything linked to it:",
+    items: [
+      "Your profile (name, photo, about text)",
+      "All recipes you wrote and meals you added",
+      "Your saved recipes and weekly meal plan",
+      "Your follower and following connections",
+      "The link between your Google sign-in and the app",
+    ],
+    irreversible: "This can't be undone. Deleted data can't be recovered.",
+    savedCopiesNote:
+      "Note: copies of your recipes that other users already saved to their own recipe books stay in their books.",
+    confirmWord: "DELETE",
+    confirmLabel: "Type {word} to confirm",
+    reauthHint:
+      "For your security you'll be asked to choose your Google account again before deleting. Pick the Google account you use to sign in to this app.",
+    confirmButton: "Delete my account",
+    deleting: "Deleting…",
+    steps: {
+      reauth: "Verifying your identity",
+      links: "Removing follow connections",
+      data: "Deleting your data",
+      account: "Closing your account",
+    },
+    success:
+      "Your account and all your data have been deleted. Thanks for using Recipe Book.",
+    mailFallback: "If the problem persists, email us:",
+    errors: {
+      cancelled:
+        "Google verification was cancelled; your account was not deleted.",
+      mismatch:
+        "You picked a different Google account. Please choose the account you use to sign in to this app.",
+      popupBlocked:
+        "Your browser blocked the verification window. Allow pop-ups and try again.",
+      network:
+        "Couldn't connect to the internet; your account was not deleted. Check your connection and try again.",
+      recentLogin:
+        "For security you need to sign in again. Sign out, sign back in and try again.",
+      generic: "Something went wrong while deleting your account.",
     },
   },
 };
