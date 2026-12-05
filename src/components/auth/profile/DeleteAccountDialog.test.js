@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import DeleteAccountDialog, { deletionErrorMessage } from "./DeleteAccountDialog";
 import { translate } from "../../../i18n/core";
@@ -33,7 +33,7 @@ test("onay kelimesi yazılmadan silme butonu kapalı; yazılınca siler ve ana s
   fireEvent.change(screen.getByLabelText(/Onaylamak için/), { target: { value: "sil" } });
   expect(button.disabled).toBe(false);
   fireEvent.click(button);
-  await waitFor(() => expect(screen.getByText("ana sayfa")).toBeTruthy());
+  expect(await screen.findByText("ana sayfa")).toBeTruthy();
   expect(mockDelete.called).toBe(1);
   expect(window.sessionStorage.getItem("mp_account_deleted")).toBe("1");
 });
